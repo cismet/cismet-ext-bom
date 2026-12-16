@@ -304,6 +304,16 @@
                 <!-- WARNING always specify the same version as Jackson does! -->
                 <version>4.4.1</version>
             </dependency>
+            <!--
+                successor of woodstox-core-asl with the same packages. jasperreports 6.21 brings it in with
+                jackson-dataformat-xml, so it must not be used together with woodstox-core-asl.
+                WARNING always specify the same version as jackson-dataformat-xml does!
+            -->
+            <dependency>
+                <groupId>com.fasterxml.woodstox</groupId>
+                <artifactId>woodstox-core</artifactId>
+                <version>7.1.1</version>
+            </dependency>
             
             <dependency>
                 <groupId>org.javassist</groupId>
@@ -371,6 +381,31 @@
                         <artifactId>jfreechart</artifactId>
                     </exclusion>-->
                 </exclusions>
+            </dependency>
+
+            <!--
+                jasperreports declares poi as optional. Needed by the xls exporter.
+                WARNING: use the same version as jasperreports!
+            -->
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi</artifactId>
+                <version>5.4.1</version>
+            </dependency>
+
+            <!--
+                The versions, which are used by jasperreports. The old artifacts with the group id jfree contain
+                the same classes and must not be used
+            -->
+            <dependency>
+                <groupId>org.jfree</groupId>
+                <artifactId>jcommon</artifactId>
+                <version>1.0.23</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jfree</groupId>
+                <artifactId>jfreechart</artifactId>
+                <version>1.0.19</version>
             </dependency>
 
             <!--
